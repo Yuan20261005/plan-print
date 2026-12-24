@@ -54,6 +54,11 @@ html,body{margin:0!important;padding:0!important;background:#fff}.bar,.desk,.nop
 .a4{box-shadow:none;width:186mm!important;min-height:0;margin:0 auto!important;padding:12mm 0 0!important}
 .a4,.a4 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pano.empty span{display:none}.pano.empty{border-style:solid}}
 
+/* 補骨、鼻竇抬升常見價格 */
+.ib .pcs{display:grid;grid-template-columns:1fr;gap:0;margin-top:.6mm;text-align:left;width:100%}
+.ib .pcs .qo{margin:0;font-size:7.4pt;line-height:1.28;white-space:nowrap}.ib .pcs .pk{font-size:7.6pt;padding:0}
+.ib .pcs .qo.cu{display:flex;align-items:baseline}.ib .pcs .qo.cu input{width:13mm}
+.ib.bo,.ib.si{flex:1.15}.ib.ex{flex:1.2}
 /* 手機閱讀版（螢幕寬度不到 600px）：字照正常大小，框框改成上下排列；列印不受影響 */
 @media screen and (max-width:599px){
 body{background:#fff}.bar{padding:8px 10px}.bar button{font-size:15px;padding:7px 12px}.bar span{display:none}
@@ -116,24 +121,27 @@ function sec(it,no){
 // 植牙：植牙（廠牌、價錢小字）＋導板＋補骨 → 二階段 → 印模 → 裝戴假牙；補肉寫在下面
 function bx(t,inner,c){return '<div class="ib'+(c?' '+c:'')+'"><b>'+t+'</b>'+(inner||'')+'</div>'}
 function blank(v){return '<span class="bl"><input type="text" inputmode="numeric" value="'+(v?nt(v):'')+'" aria-label="金額"><small>元</small></span>'}
+// 補骨、鼻竇抬升、拔牙補骨：常見價格可勾，最後一格自己填
+function pcs(l){if(!l||!l.length)return blank(null);var h='<span class="qs pcs">';for(var i=0;i<l.length;i++)h+='<span class="qo"><button type="button" class="pk">☐ '+nt(l[i])+'</button></span>';return h+'<span class="qo cu"><button type="button" class="pk">☐ </button>'+blank(null)+'</span></span>'}
+function boxV(b){if(!b)return 0;if(!b.querySelector('.qs'))return b.querySelector('input')?num(b.querySelector('input').value):0;var on=b.querySelector('.qo.on');if(on){var i=on.querySelector('input');return i?num(i.value):num(on.querySelector('.pk').textContent)}var c=b.querySelector('.qo.cu input');return c?num(c.value):0}
 function imSec(it,no){
   var m=it.im,b=m.b||[],h='<section class="tps im'+(it.g?' alt':'')+'"'+(it.g?' data-g="'+esc(it.g)+'"':'')+' data-n="'+(m.n||1)+'" data-gf="'+esc((m.gf||[]).join('|'))+'"><h2><span class="no">'+no+'</span>'+(it.g?'<button type="button" class="pa">☐</button>':'')+'<span class="tt">'+esc(it.t)+'</span><span class="sub"></span></h2>';
   if(it.w)h+='<p class="why">'+esc(it.w)+'</p>';
   h+='<div class="imf">';
-  if(m.ex)h+=bx('拔牙',(m.ex.s?'<small>'+esc(m.ex.s)+'</small>':'')+(m.ex.p||m.ex.u?blank(m.ex.p):'')+(m.ex.w?'<small class="wt">'+esc(m.ex.w)+'</small>':''),'ex')+ARW;
+  if(m.ex)h+=bx('拔牙',(m.ex.s?'<small>'+esc(m.ex.s)+'</small>':'')+(m.ex.o?pcs(m.ex.o):m.ex.p||m.ex.u?blank(m.ex.p):'')+(m.ex.w?'<small class="wt">'+esc(m.ex.w)+'</small>':''),'ex')+ARW;
   var ops='';for(var k=0;k<b.length;k++)ops+='<span class="qo"><button type="button" class="pk">☐ '+esc(b[k][0])+'</button><span class="bl"><input type="text" inputmode="numeric" value="'+(b[k][1]?nt(b[k][1]):'')+'" aria-label="金額"><small>元</small></span></span>';
   if(!b.length)ops='<span class="qo on">'+blank(null)+'</span>';
   h+=bx('植牙'+((m.n||1)>1?' × '+m.n+' 顆':''),'<span class="qs">'+ops+'</span>','main');
   if(m.gd!==undefined&&m.gd!==null||m.gd===null)h+='<i class="pl">＋</i>'+bx('導板',m.gd==='x'?'<small>需要時製作</small>':'<span class="gv">'+blank(m.gd)+'</span><small class="inc">此廠牌已含導板</small>','gd');
-  if(m.bo)h+='<i class="pl">＋</i>'+bx('補骨',blank(null),'nc');
-  if(m.si)h+='<i class="pl">＋</i>'+bx('鼻竇抬升',blank(null),'nc');
+  if(m.bo)h+='<i class="pl">＋</i>'+bx('補骨',pcs(m.bo.length?m.bo:null),'nc bo');
+  if(m.si)h+='<i class="pl">＋</i>'+bx('鼻竇抬升',pcs(m.si.length?m.si:null),'nc si');
   h+=ARW+bx('二階段','<small>約 3～6 個月後</small>','s2')+ARW+bx('印模','<small>（或口掃）</small>','s2')+ARW+bx('裝戴假牙','<small>完成治療</small>','s2')+'</div>';
   if(m.so!=null)h+='<p class="imx"><b>補肉</b>視狀況'+(m.so?'，'+esc(m.so):'')+'</p>';
   if(it.nt)h+='<p class="tpn nb">備註：'+esc(it.nt)+'</p>';
   return h+'</section>';
 }
 function imR(sc){
-  var n=+sc.getAttribute('data-n')||1,gf=(sc.getAttribute('data-gf')||'').toLowerCase().split('|'),os=sc.querySelectorAll('.ib.main .qo'),gb=sc.querySelector('.ib.gd'),gi=sc.querySelector('.ib.gd input'),gv=gi?num(gi.value):0,ei=sc.querySelector('.ib.ex input'),ev=ei?num(ei.value):0,lo=null,hi=0,ch=null,cf=false;
+  var n=+sc.getAttribute('data-n')||1,gf=(sc.getAttribute('data-gf')||'').toLowerCase().split('|'),os=sc.querySelectorAll('.ib.main .qo'),gb=sc.querySelector('.ib.gd'),gi=sc.querySelector('.ib.gd input'),gv=gi?num(gi.value):0,ev=boxV(sc.querySelector('.ib.ex'))+boxV(sc.querySelector('.ib.bo'))+boxV(sc.querySelector('.ib.si')),lo=null,hi=0,ch=null,cf=false;
   function free(t){t=t.toLowerCase();for(var i=0;i<gf.length;i++)if(gf[i]&&t.indexOf(gf[i])>=0)return true;return false}
   for(var i=0;i<os.length;i++){var pk=os[i].querySelector('.pk'),nm=pk?pk.textContent.slice(1):'',inp=os[i].querySelector('input'),v=inp?num(inp.value)*n:0;if(!v&&!cls(os[i],'on'))continue;
     var f=free(nm),c=v+(f?0:gv)+ev;if(cls(os[i],'on')&&pk){ch=c;cf=f}if(lo===null||c<lo)lo=c;if(c>hi)hi=c}
@@ -150,8 +158,8 @@ function body(D,logo){
   h+='<div class="tpi"><div class="nm"><small>姓名</small><b>'+esc(D.n)+'</b></div><div><small>年齡</small><b>'+(D.ag!=null&&D.ag!==''?esc(D.ag)+' 歲':'&nbsp;')+'</b></div><div><small>病歷號</small><b>'+(esc(D.no)||'&nbsp;')+'</b></div><div><small>日期</small><b>'+esc(dt)+'</b></div><div><small>醫師</small><b>'+esc(D.doc||'')+'</b></div></div>';
   h+='<div class="pano empty" id="pano">'+PANO+'</div><input type="file" id="pf" accept="image/*" style="display:none">';
   if(its.length){for(i=0;i<its.length;i++)h+=its[i].im?imSec(its[i],i+1):sec(its[i],i+1)}else h+='<p style="margin:20px 0;color:#666">（這次沒有勾選治療項目）</p>';
-  if(alt)h+='<p class="tpn nb">有兩個方案的，請勾選其中一個；還沒選時合計以最低～最高金額表示。標「可能要」的項目，需要時才做、才收費，不算進合計。</p>';
-  else if(mb)h+='<p class="tpn nb">標「可能要」的項目，需要時才做、才收費，不算進合計。</p>';
+  if(alt)h+='<p class="tpn nb">有兩個方案的，請勾選其中一個；還沒選時合計以最低～最高金額表示。標「可能要」的項目，需要時才做、才收費，不算進合計；補骨、鼻竇抬升勾了價格才算進去。</p>';
+  else if(mb)h+='<p class="tpn nb">標「可能要」的項目，需要時才做、才收費，不算進合計；補骨、鼻竇抬升勾了價格才算進去。</p>';
   h+='<div class="tot"><span class="lb">預估合計</span><span><b id="tot">0</b> 元</span><span class="fin">最後金額<span class="ul"></span>元</span></div>';
   h+='<div class="foot"><div class="tpl"><p>・本計畫依今天的檢查結果提出，實際治療內容與時程會依治療中的狀況調整；治療效果因人而異，無法保證。</p><p>・健保給付項目依健保規定辦理；自費項目依主管機關核定之收費標準收費，需要追加項目時，會先向您說明並取得同意。</p><p>・自費項目可自行選擇，不影響健保治療。</p><p>・本估價自開立日起 3 個月內有效。</p><p>・本計畫書只說明治療方向與費用；手術前另外簽署手術同意書。</p></div>';
   h+='<div class="sign"><span>醫師簽名<i></i></span><span>病人／家屬簽名<i></i></span><span>日期<i class="s"></i></span></div></div></div>';
@@ -182,7 +190,7 @@ function scale(){var a=document.querySelector('.a4');if(!a)return;var st=documen
   var w=document.documentElement.clientWidth,need=a.offsetWidth+24,z=w<need&&w>=600?w/need:1;st.textContent=z<1?'@media screen{#root{zoom:'+z.toFixed(3)+'}}':''}
 function init(){
   scale();font();calc();fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);if(bound)return;bound=true;window.addEventListener('resize',function(){scale();fit()});
-  document.addEventListener('click',function(e){var b=up(e.target,'pk');if(b){var o=up(b,'qo'),was=cls(o,'on'),qs=up(b,'qs'),os=qs.querySelectorAll('.qo');for(var i=0;i<os.length;i++){os[i].className='qo';var k=os[i].querySelector('.pk');k.textContent='☐'+k.textContent.slice(1)}if(!was){o.className='qo on';b.textContent='☑'+b.textContent.slice(1)}calc();return}
+  document.addEventListener('click',function(e){var b=up(e.target,'pk');if(b){var o=up(b,'qo'),was=cls(o,'on'),qs=up(b,'qs'),os=qs.querySelectorAll('.qo');for(var i=0;i<os.length;i++){os[i].className=os[i].className.replace(/\s*\bon\b/g,'');var k=os[i].querySelector('.pk');k.textContent='☐'+k.textContent.slice(1)}if(!was){o.className+=' on';b.textContent='☑'+b.textContent.slice(1)}calc();return}
     var pa=up(e.target,'pa');if(pa){var sc=up(pa,'tps'),g=sc.getAttribute('data-g'),was2=cls(sc,'chosen'),all=document.querySelectorAll('.tps');for(var n=0;n<all.length;n++)if(all[n].getAttribute('data-g')===g){all[n].className='tps alt';all[n].querySelector('.pa').textContent='☐'}if(!was2){sc.className='tps alt chosen';pa.textContent='☑'}calc();return}
     if(up(e.target,'pano'))document.getElementById('pf').click();
     if(e.target.id==='pr')window.print();
