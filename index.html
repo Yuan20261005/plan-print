@@ -12,7 +12,8 @@
 .tph .en{margin:1.2mm 0 0;font-size:7.5pt;letter-spacing:.32em;text-transform:uppercase;color:var(--acc);font-weight:500}
 .tpi{display:flex;align-items:stretch;margin:5.5mm 0 3.5mm;background:var(--tint);border-radius:3mm;padding:2.6mm 4.5mm}
 .tpi>div{flex:1;min-width:0;padding:0 3mm;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}.tpi>div:first-child{border-left:0;padding-left:0}
-.tpi .nm{flex:1.4}.tpi small{font-size:7.5pt;color:#7A7268;letter-spacing:.12em}.tpi b{font-size:11.5pt;font-weight:700;color:#1F2933;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpi .nm{flex:1.4}.tpi small{font-size:7.5pt;color:#7A7268;letter-spacing:.12em}.tpi b{font-size:11.5pt;font-weight:700;color:#1F2933;white-space:nowrap}
+.tpi>div{min-width:max-content}.tpi .nm{min-width:0}.tpi .nm b{white-space:normal}
 .sig{font:400 22pt/1 "Great Vibes","Snell Roundhand","Segoe Script","Brush Script MT",cursive;color:var(--pri);margin:.5mm 0 .3mm}
 .pano{border:1.5px dashed var(--line);background:var(--soft);border-radius:3mm;height:88mm;display:flex;align-items:center;justify-content:center;text-align:center;color:#8A8177;cursor:pointer;overflow:hidden;font-size:12pt}
 .pano:not(.empty){height:auto;border:0;background:none}.pano img{display:block;width:100%;height:auto;border-radius:2mm}
@@ -59,6 +60,8 @@ html,body{margin:0!important;padding:0!important;background:#fff}.bar,.desk,.nop
 .ib .pcs .qo{margin:0;font-size:7.4pt;line-height:1.28;white-space:nowrap}.ib .pcs .pk{font-size:7.6pt;padding:0}
 .ib .pcs .qo.cu{display:flex;align-items:baseline}.ib .pcs .qo.cu input{width:13mm}
 .ib.bo,.ib.si{flex:1.15}.ib.ex{flex:1.2}
+/* 2026-12-24：小計、預估合計不顯示（怕嚇到病人），只留最後金額讓諮詢師填 */
+.tps h2 .sub,.tot .lb,.tot .amt{display:none}.tot .fin{margin-left:0}
 /* 手機閱讀版（螢幕寬度不到 600px）：字照正常大小，框框改成上下排列；列印不受影響 */
 @media screen and (max-width:599px){
 body{background:#fff}.bar{padding:8px 10px}.bar button{font-size:15px;padding:7px 12px}.bar span{display:none}
@@ -158,9 +161,9 @@ function body(D,logo){
   h+='<div class="tpi"><div class="nm"><small>姓名</small><b>'+esc(D.n)+'</b></div><div><small>年齡</small><b>'+(D.ag!=null&&D.ag!==''?esc(D.ag)+' 歲':'&nbsp;')+'</b></div><div><small>病歷號</small><b>'+(esc(D.no)||'&nbsp;')+'</b></div><div><small>日期</small><b>'+esc(dt)+'</b></div><div><small>醫師</small><b>'+esc(D.doc||'')+'</b></div></div>';
   h+='<div class="pano empty" id="pano">'+PANO+'</div><input type="file" id="pf" accept="image/*" style="display:none">';
   if(its.length){for(i=0;i<its.length;i++)h+=its[i].im?imSec(its[i],i+1):sec(its[i],i+1)}else h+='<p style="margin:20px 0;color:#666">（這次沒有勾選治療項目）</p>';
-  if(alt)h+='<p class="tpn nb">有兩個方案的，請勾選其中一個；還沒選時合計以最低～最高金額表示。標「可能要」的項目，需要時才做、才收費，不算進合計；補骨、鼻竇抬升勾了價格才算進去。</p>';
-  else if(mb)h+='<p class="tpn nb">標「可能要」的項目，需要時才做、才收費，不算進合計；補骨、鼻竇抬升勾了價格才算進去。</p>';
-  h+='<div class="tot"><span class="lb">預估合計</span><span><b id="tot">0</b> 元</span><span class="fin">最後金額<span class="ul"></span>元</span></div>';
+  if(alt)h+='<p class="tpn nb">有兩個方案的，請勾選其中一個。標「可能要」的項目，需要時才做、才收費。</p>';
+  else if(mb)h+='<p class="tpn nb">標「可能要」的項目，需要時才做、才收費。</p>';
+  h+='<div class="tot"><span class="lb">預估合計</span><span class="amt"><b id="tot">0</b> 元</span><span class="fin">最後金額<span class="ul"></span>元</span></div>';
   h+='<div class="foot"><div class="tpl"><p>・本計畫依今天的檢查結果提出，實際治療內容與時程會依治療中的狀況調整；治療效果因人而異，無法保證。</p><p>・健保給付項目依健保規定辦理；自費項目依主管機關核定之收費標準收費，需要追加項目時，會先向您說明並取得同意。</p><p>・自費項目可自行選擇，不影響健保治療。</p><p>・本估價自開立日起 3 個月內有效。</p><p>・本計畫書只說明治療方向與費用；手術前另外簽署手術同意書。</p></div>';
   h+='<div class="sign"><span>醫師簽名<i></i></span><span>病人／家屬簽名<i></i></span><span>日期<i class="s"></i></span></div></div></div>';
   return h;
