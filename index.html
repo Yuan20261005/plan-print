@@ -136,8 +136,8 @@ function imSec(it,no){
   if(!b.length)ops='<span class="qo on">'+blank(null)+'</span>';
   h+=bx('植牙'+((m.n||1)>1?' × '+m.n+' 顆':''),'<span class="qs">'+ops+'</span>','main');
   if(m.gd!==undefined&&m.gd!==null||m.gd===null)h+='<i class="pl">＋</i>'+bx('導板',m.gd==='x'?'<small>需要時製作</small>':'<span class="gv">'+blank(m.gd)+'</span><small class="inc">此廠牌已含導板</small>','gd');
-  if(m.bo)h+='<i class="pl">＋</i>'+bx('補骨',pcs(m.bo.length?m.bo:null),'nc bo');
-  if(m.si)h+='<i class="pl">＋</i>'+bx('鼻竇抬升',pcs(m.si.length?m.si:null),'nc si');
+  if(m.bo)h+='<i class="pl">＋</i>'+bx('補骨',m.bo.length?pcs(m.bo):blank(m.bo>1?m.bo:null),'nc bo');
+  if(m.si)h+='<i class="pl">＋</i>'+bx('鼻竇抬升',m.si.length?pcs(m.si):blank(m.si>1?m.si:null),'nc si');
   h+=ARW+bx('二階段','<small>約 3～6 個月後</small>','s2')+ARW+bx('印模','<small>（或口掃）</small>','s2')+ARW+bx('裝戴假牙','<small>完成治療</small>','s2')+'</div>';
   if(m.so!=null)h+='<p class="imx"><b>補肉</b>視狀況'+(m.so?'，'+esc(m.so):'')+'</p>';
   if(it.nt)h+='<p class="tpn nb">備註：'+esc(it.nt)+'</p>';
