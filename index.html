@@ -131,7 +131,7 @@ function imSec(it,no){
   var m=it.im,b=m.b||[],h='<section class="tps im'+(it.g?' alt':'')+'"'+(it.g?' data-g="'+esc(it.g)+'"':'')+' data-n="'+(m.n||1)+'" data-gf="'+esc((m.gf||[]).join('|'))+'"><h2><span class="no">'+no+'</span>'+(it.g?'<button type="button" class="pa">☐</button>':'')+'<span class="tt">'+esc(it.t)+'</span><span class="sub"></span></h2>';
   if(it.w)h+='<p class="why">'+esc(it.w)+'</p>';
   h+='<div class="imf">';
-  if(m.ex)h+=bx('拔牙',(m.ex.s?'<small>'+esc(m.ex.s)+'</small>':'')+(m.ex.o?pcs(m.ex.o):m.ex.p||m.ex.u?blank(m.ex.p):'')+(m.ex.w?'<small class="wt">'+esc(m.ex.w)+'</small>':''),'ex')+ARW;
+  if(m.ex)h+=bx('拔牙',(m.ex.s?'<small>'+esc(m.ex.s)+'</small>':'')+(m.ex.oc!==undefined?'<span class="qs pcs"><span class="qo"><button type="button" class="pk">☐ 膠原蛋白</button>'+blank(m.ex.oc)+'</span></span><small>（要不要放可以選）</small>':m.ex.o?pcs(m.ex.o):m.ex.p||m.ex.u?blank(m.ex.p):'')+(m.ex.w?'<small class="wt">'+esc(m.ex.w)+'</small>':''),'ex')+ARW;
   var ops='';for(var k=0;k<b.length;k++)ops+='<span class="qo"><button type="button" class="pk">☐ '+esc(b[k][0])+'</button><span class="bl"><input type="text" inputmode="numeric" value="'+(b[k][1]?nt(b[k][1]):'')+'" aria-label="金額"><small>元</small></span></span>';
   if(!b.length)ops='<span class="qo on">'+blank(null)+'</span>';
   h+=bx('植牙'+((m.n||1)>1?' × '+m.n+' 顆':''),'<span class="qs">'+ops+'</span>','main');
