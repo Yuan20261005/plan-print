@@ -36,6 +36,7 @@
 .foot{padding-top:5mm;page-break-inside:avoid;break-inside:avoid}.tpl{font-size:8.3pt;color:#5A5249;border-top:1px solid var(--line);padding-top:2.5mm}.tpl p{margin:.6mm 0}
 .sign{display:flex;justify-content:space-between;margin-top:9mm;font-size:10pt;color:#1F2933}.sign span{display:flex;align-items:flex-end}.sign i{display:inline-block;width:36mm;border-bottom:1px solid #1F2933;margin-left:2mm}.sign i.s{width:26mm}
 .tool{max-width:210mm;margin:16px auto;background:#fff;border-radius:12px;padding:18px 22px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:16px;line-height:1.7}.tool h2{margin:0 0 6px;font-size:20px;color:#16303D}.tool textarea{width:100%;min-height:120px;font:inherit;font-size:14px;border:2px dashed #B08A4E;border-radius:8px;padding:8px}.tool ol{margin:4px 0;padding-left:22px}.tool .err{color:#B23B3B;font-weight:700}
+.ib .wt{color:var(--pri);font-weight:500;margin-top:.6mm}
 /* 列印：A4；上下邊界 0 讓瀏覽器不印頁首頁尾，每頁留白由程式排 */
 /* 植牙橫向流程 */
 .imf{display:flex;align-items:stretch;margin:2mm 0 1mm}.imf .arw{flex:none;align-self:center;margin:0 .5mm;color:var(--acc);width:14px;height:14px}
@@ -52,6 +53,24 @@
 html,body{margin:0!important;padding:0!important;background:#fff}.bar,.desk,.noprint,.tool{display:none!important}
 .a4{box-shadow:none;width:186mm!important;min-height:0;margin:0 auto!important;padding:12mm 0 0!important}
 .a4,.a4 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pano.empty span{display:none}.pano.empty{border-style:solid}}
+
+/* 手機閱讀版（螢幕寬度不到 600px）：字照正常大小，框框改成上下排列；列印不受影響 */
+@media screen and (max-width:599px){
+body{background:#fff}.bar{padding:8px 10px}.bar button{font-size:15px;padding:7px 12px}.bar span{display:none}
+.a4{width:auto;min-height:0;margin:0;padding:16px 14px 28px;box-shadow:none;font-size:15px}
+.tph{flex-wrap:wrap;gap:6px}.tph img{height:38px}.tph .cn{font-size:20px}.ttl{text-align:left;width:100%}.tph h1{font-size:21px;letter-spacing:.06em}
+.tpi{flex-wrap:wrap;padding:10px 12px;gap:8px 0;margin:18px 0 12px}.tpi>div,.tpi .nm{flex:0 0 50%;border-left:0;padding:0 6px 0 0}.tpi small{font-size:12px}.tpi b{font-size:16px}
+.pano{height:150px;font-size:14px}
+.tps{margin-top:20px}.tps h2{font-size:18px;flex-wrap:wrap;row-gap:4px}.tps h2 .tt{flex:1 1 55%;min-width:0;white-space:normal}.tps h2 .sub{margin-left:auto}.tps h2 .no{width:24px;height:24px;line-height:24px;font-size:13px}.tps h2 .sub{font-size:13px;padding:0 8px}.tps.alt{padding:10px 10px 12px}
+.why{font-size:13px}.qr{flex-wrap:wrap;padding:6px 8px;font-size:15px}.qr>b{width:100%;margin-bottom:2px}.qo{margin-right:12px}.qo input{width:84px}.qo small{font-size:13px}
+.flow,.imf{flex-direction:column;align-items:stretch;margin:10px 0 4px}.flow .arw,.imf .arw{transform:rotate(90deg);margin:2px auto;width:18px;height:18px}.imf .pl{margin:2px auto;font-size:18px}
+.st,.ib,.ib.main,.ib.s2{flex:none;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;text-align:left;gap:2px 10px;padding:8px 12px;border-top-width:1px;border-left:4px solid var(--pri)}
+.ib.s2{border-left-color:var(--acc)}.st b,.ib>b{font-size:15px}.st small,.ib small{font-size:13px}.st i{font-size:13px}
+.ib.main{flex-direction:column;align-items:stretch}.ib.main>b{text-align:left}.ib.main .qo{font-size:14px;justify-content:space-between}.ib input,.ib.main input{width:84px;font-size:14px}
+.imx{font-size:14px;padding:8px 10px}.tpn.nb{font-size:12px}
+.tot{flex-wrap:wrap;gap:6px 12px;padding:12px 14px;font-size:15px}.tot b{font-size:22px}.tot .fin{margin-left:0;width:100%}.tot .ul{width:40%}
+.tpl{font-size:12px}.sign{flex-direction:column;gap:18px;font-size:14px}.sign i,.sign i.s{flex:1;width:auto}
+}
 </style></head><body>
 <div class="bar noprint" id="bar" style="display:none"><button type="button" id="pr">🖨 列印</button><button type="button" id="px">拿掉 X 光</button><button type="button" id="nx">下一位（清空）</button><span>① 把 PANO 拖進框　② 方案、廠牌可以勾　③ 按「列印」</span></div>
 <div class="tool" id="tool"><h2>🖨 治療計畫表列印小工具</h2>
@@ -101,7 +120,7 @@ function imSec(it,no){
   var m=it.im,b=m.b||[],h='<section class="tps im'+(it.g?' alt':'')+'"'+(it.g?' data-g="'+esc(it.g)+'"':'')+' data-n="'+(m.n||1)+'" data-gf="'+esc((m.gf||[]).join('|'))+'"><h2><span class="no">'+no+'</span>'+(it.g?'<button type="button" class="pa">☐</button>':'')+'<span class="tt">'+esc(it.t)+'</span><span class="sub"></span></h2>';
   if(it.w)h+='<p class="why">'+esc(it.w)+'</p>';
   h+='<div class="imf">';
-  if(m.ex)h+=bx('拔牙',(m.ex.s?'<small>'+esc(m.ex.s)+'</small>':'')+(m.ex.p||m.ex.u?blank(m.ex.p):''),'ex')+ARW;
+  if(m.ex)h+=bx('拔牙',(m.ex.s?'<small>'+esc(m.ex.s)+'</small>':'')+(m.ex.p||m.ex.u?blank(m.ex.p):'')+(m.ex.w?'<small class="wt">'+esc(m.ex.w)+'</small>':''),'ex')+ARW;
   var ops='';for(var k=0;k<b.length;k++)ops+='<span class="qo"><button type="button" class="pk">☐ '+esc(b[k][0])+'</button><span class="bl"><input type="text" inputmode="numeric" value="'+(b[k][1]?nt(b[k][1]):'')+'" aria-label="金額"><small>元</small></span></span>';
   if(!b.length)ops='<span class="qo on">'+blank(null)+'</span>';
   h+=bx('植牙'+((m.n||1)>1?' × '+m.n+' 顆':''),'<span class="qs">'+ops+'</span>','main');
@@ -145,7 +164,7 @@ function put(f){if(!f||!/^image\//.test(f.type)){alert('請拖進 jpg 或 png �
 // 列印時頁面上下邊界設成 0，瀏覽器就沒有地方印頁首（日期、標題）和頁尾（網址）。
 // 每頁上下留白改由這裡自己排：模擬分頁，項目和簽名欄不被切開，換頁的項目往下推到下一頁的上緣；
 // 簽名和說明推到最後一頁最底下。只有一頁多一點點時整頁縮小（最多到 80%）塞成一頁。
-function fit(){var a=document.querySelector('.a4'),f=document.querySelector('.foot');if(!a||!f)return;a.style.zoom='';
+function fit(){var a=document.querySelector('.a4'),f=document.querySelector('.foot');if(!a||!f)return;a.style.zoom='';if(document.documentElement.clientWidth<600)return;   // 手機閱讀版不排分頁
   var st=document.getElementById('shpg');if(!st){st=document.createElement('style');st.id='shpg';document.getElementsByTagName('head')[0].appendChild(st)}st.textContent='';
   var mm=96/25.4,P=297*mm,pg=270*mm,ks=a.children,v=[],ar=a.getBoundingClientRect(),kz=ar.width/a.offsetWidth||1,base=ar.top+parseFloat(getComputedStyle(a).paddingTop)*kz,pb=0;
   for(var i=0;i<ks.length;i++){var el=ks[i];if(getComputedStyle(el).display==='none')continue;var r=el.getBoundingClientRect(),t=(r.top-base)/kz,b=(r.bottom-base)/kz;v.push({n:i+1,t:t,b:b,g:t-pb,ft:cls(el,'foot')});pb=b}
@@ -160,7 +179,7 @@ function fit(){var a=document.querySelector('.a4'),f=document.querySelector('.fo
 var bound=false;
 function font(){if(document.getElementById('shfont'))return;var l=document.createElement('link');l.id='shfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap';l.onload=function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,800)};document.getElementsByTagName('head')[0].appendChild(l)}
 function scale(){var a=document.querySelector('.a4');if(!a)return;var st=document.getElementById('shsc');if(!st){st=document.createElement('style');st.id='shsc';document.getElementsByTagName('head')[0].appendChild(st)}
-  var need=a.offsetWidth+24,w=document.documentElement.clientWidth,z=w<need?w/need:1;st.textContent=z<1?'@media screen{#root{zoom:'+z.toFixed(3)+'}}':''}
+  var w=document.documentElement.clientWidth,need=a.offsetWidth+24,z=w<need&&w>=600?w/need:1;st.textContent=z<1?'@media screen{#root{zoom:'+z.toFixed(3)+'}}':''}
 function init(){
   scale();font();calc();fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);if(bound)return;bound=true;window.addEventListener('resize',function(){scale();fit()});
   document.addEventListener('click',function(e){var b=up(e.target,'pk');if(b){var o=up(b,'qo'),was=cls(o,'on'),qs=up(b,'qs'),os=qs.querySelectorAll('.qo');for(var i=0;i<os.length;i++){os[i].className='qo';var k=os[i].querySelector('.pk');k.textContent='☐'+k.textContent.slice(1)}if(!was){o.className='qo on';b.textContent='☑'+b.textContent.slice(1)}calc();return}
